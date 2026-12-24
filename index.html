@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amul Kool Rose — Scroll Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@1,9..144,400..600&family=Outfit:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="campaign.css" />
+</head>
+<body>
+  <!-- Scroll Progress Rail -->
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Minimal Frame Loading Toast -->
+  <div class="loader-pill" id="loaderPill" role="status" aria-live="polite">
+    <span class="loader-spinner" aria-hidden="true"></span>
+    <span id="loaderText">Loading frames… 1 / 96</span>
+    <span class="loader-bar-track"><span class="loader-bar-fill" id="loaderBarFill"></span></span>
+  </div>
+
+  <!-- Transparent Fixed Navigation Bar -->
+  <header class="ak-nav" id="akNav">
+    <div class="ak-nav-inner">
+      <a href="#top" class="ak-nav-brand" aria-label="Amul Kool home">
+        <span class="ak-nav-mark" aria-hidden="true">AK</span>
+        <span class="ak-nav-wordmark">Amul Kool</span>
+      </a>
+
+      <nav class="ak-nav-links" aria-label="Primary navigation">
+        <a href="#intro" class="ak-nav-link" data-nav-section="intro">Story</a>
+        <a href="#flavors" class="ak-nav-link" data-nav-section="flavors">Flavours</a>
+        <a href="#craft" class="ak-nav-link" data-nav-section="craft">Why Kool</a>
+        <a href="#experience" class="ak-nav-link" data-nav-section="experience">Ritual</a>
+        <a href="#story" class="ak-nav-link" data-nav-section="story">Moments</a>
+        <a href="#reviews" class="ak-nav-link" data-nav-section="reviews">Reviews</a>
+      </nav>
+
+      <div class="ak-nav-actions">
+        <button type="button" class="ak-nav-auth" id="akAuthTrigger" aria-label="Sign in or open account">
+          <span class="ak-nav-auth-avatar" id="akNavAvatar" aria-hidden="true" hidden>U</span>
+          <span id="akNavAuthText">Sign In</span>
+        </button>
+        <a href="#locate" class="ak-nav-cta">
+          <span>Find Near You</span>
+          <span class="ak-btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <button type="button" class="ak-nav-toggle" id="akNavToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="akNavDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Transparent Glass Drawer -->
+    <nav class="ak-nav-drawer" id="akNavDrawer" aria-label="Mobile navigation" aria-hidden="true">
+      <a href="#intro" class="ak-nav-drawer-link" data-nav-section="intro">Story</a>
+      <a href="#flavors" class="ak-nav-drawer-link" data-nav-section="flavors">Flavours</a>
+      <a href="#craft" class="ak-nav-drawer-link" data-nav-section="craft">Why Kool</a>
+      <a href="#experience" class="ak-nav-drawer-link" data-nav-section="experience">Ritual</a>
+      <a href="#packs" class="ak-nav-drawer-link" data-nav-section="packs">Pack Sizes</a>
+      <a href="#story" class="ak-nav-drawer-link" data-nav-section="story">Moments</a>
+      <a href="#reviews" class="ak-nav-drawer-link" data-nav-section="reviews">Reviews</a>
+      <button type="button" class="ak-nav-drawer-link ak-nav-drawer-auth" id="akDrawerAuthBtn">Sign In / My Orders</button>
+      <a href="#locate" class="ak-nav-drawer-cta">Find Near You →</a>
+    </nav>
+  </header>
+
+  <!-- Main Scroll Animation Stage -->
+  <main id="top">
+    <section class="scroll-stage" id="scrollStage" aria-label="Amul Kool Rose milk swirl scroll animation">
+      <div class="sticky-viewport">
+        <canvas id="frameCanvas" width="1280" height="720"></canvas>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         REDESIGNED CAMPAIGN EXPERIENCE (STARTS IMMEDIATELY AFTER HERO)
+         ================================================================ -->
+    <div class="campaign-root">
+
+      <!-- 1. BRAND INTRODUCTION — Seamless blush bridge out of final hero frame -->
+      <section class="ak-intro" id="intro" aria-labelledby="intro-title">
+        <div class="ak-intro-orb ak-intro-orb--1" data-orb-speed="-42" aria-hidden="true"></div>
+        <div class="ak-intro-orb ak-intro-orb--2" data-orb-speed="54" aria-hidden="true"></div>
+
+        <div class="ak-container ak-intro-grid">
+          <div class="ak-intro-copy">
+            <span class="ak-eyebrow" data-reveal>Crafted in Anand · Since 1946</span>
+
+            <h2 class="ak-intro-title" id="intro-title" data-reveal style="--reveal-delay: 80ms">
+              Real dairy, poured into <span class="ak-serif-em">liquid velvet.</span>
+            </h2>
+
+            <p class="ak-intro-lead" data-reveal style="--reveal-delay: 160ms">
+              Amul Kool turns farm-fresh double-toned milk from Gujarat’s cooperative network into India’s most loved chilled drink. Sealed aseptic, zero preservatives, and bursting with nostalgic rose, saffron, cardamom, and almond character.
+            </p>
+
+            <div class="ak-intro-actions" data-reveal style="--reveal-delay: 240ms">
+              <a href="#flavors" class="ak-btn ak-btn--primary">
+                <span>Explore the Lineup</span>
+                <span class="ak-btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#experience" class="ak-btn ak-btn--ghost">
+                <span>The 4°C Ritual</span>
+              </a>
+            </div>
+
+            <div class="ak-intro-metrics" data-reveal style="--reveal-delay: 320ms">
+              <div class="ak-metric">
+                <span class="ak-metric-value" data-count-to="88" data-count-suffix="%">88%</span>
+                <span class="ak-metric-label">Real double-toned milk</span>
+              </div>
+              <div class="ak-metric">
+                <span class="ak-metric-value" data-count-to="5.4" data-count-decimals="1" data-count-suffix="g">5.4g</span>
+                <span class="ak-metric-label">Natural protein per bottle</span>
+              </div>
+              <div class="ak-metric">
+                <span class="ak-metric-value" data-count-to="180" data-count-suffix="d">180d</span>
+                <span class="ak-metric-label">UHT preservative-free life</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ak-intro-stage" data-reveal="scale" style="--reveal-delay: 180ms">
+            <div class="ak-intro-stamp" aria-hidden="true">
+              <svg class="ak-intro-stamp-svg" viewBox="0 0 120 120">
+                <defs>
+                  <path id="akStampCircle" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+                </defs>
+                <text fill="#ffffff" font-family="Spline Sans Mono, monospace" font-size="9.5" letter-spacing="2.2">
+                  <textPath href="#akStampCircle">PURE DAIRY • CHILLED AT 4°C • AMUL •</textPath>
+                </text>
+              </svg>
+              <span class="ak-intro-stamp-core">100%<br />VEG</span>
+            </div>
+
+            <figure class="ak-intro-arch">
+              <img src="assets/kool-rose.jpg" alt="Amul Kool Rose chilled 180 ml bottle surrounded by pink milk splash and rose petals" data-parallax="34" />
+            </figure>
+
+            <div class="ak-intro-float-card">
+              <div class="ak-float-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="ak-float-title">Serve Ice Cold</div>
+                <div class="ak-float-sub">Peak floral aroma at 4°C</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KINETIC MARQUEE RIBBON -->
+      <div class="ak-marquee" aria-hidden="true">
+        <div class="ak-marquee-track">
+          <div class="ak-marquee-item">
+            <span>Real Double-Toned Milk</span><span class="ak-marquee-dot"></span>
+            <span>Zero Preservatives</span><span class="ak-marquee-dot"></span>
+            <span>100% Vegetarian</span><span class="ak-marquee-dot"></span>
+            <span>Best Served at 4°C</span><span class="ak-marquee-dot"></span>
+            <span>Crafted in Anand</span><span class="ak-marquee-dot"></span>
+            <span>500,000+ Parlours</span><span class="ak-marquee-dot"></span>
+          </div>
+          <div class="ak-marquee-item">
+            <span>Real Double-Toned Milk</span><span class="ak-marquee-dot"></span>
+            <span>Zero Preservatives</span><span class="ak-marquee-dot"></span>
+            <span>100% Vegetarian</span><span class="ak-marquee-dot"></span>
+            <span>Best Served at 4°C</span><span class="ak-marquee-dot"></span>
+            <span>Crafted in Anand</span><span class="ak-marquee-dot"></span>
+            <span>500,000+ Parlours</span><span class="ak-marquee-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. PRODUCT SHOWCASE — Asymmetric 3D Tilt Flavour Gallery -->
+      <section class="ak-showcase" id="flavors" aria-labelledby="flavors-title">
+        <div class="ak-container">
+          <div class="ak-section-head">
+            <div>
+              <span class="ak-eyebrow ak-eyebrow--navy" data-reveal>The Flavour Collection</span>
+              <h2 class="ak-section-title" id="flavors-title" data-reveal style="--reveal-delay: 80ms">
+                Four iconic pours. <span class="ak-serif-em">One chilled obsession.</span>
+              </h2>
+            </div>
+            <p class="ak-section-sub" data-reveal style="--reveal-delay: 160ms">
+              Hover to tilt each bottle in 3D, or click any flavour to open tasting notes, serving rituals, and nutrition facts.
+            </p>
+          </div>
+
+          <div class="ak-flavor-layout">
+            <!-- Featured Oversized Card: Rose -->
+            <button type="button" class="ak-flavor-card ak-flavor-card--rose" data-tilt-card data-flavour-key="rose" data-reveal="scale" aria-label="Inspect Kool Rose tasting notes">
+              <div class="ak-flavor-glare" aria-hidden="true"></div>
+              <span class="ak-flavor-watermark" aria-hidden="true">ROSE</span>
+
+              <div class="ak-flavor-top">
+                <span class="ak-flavor-tag">Signature Icon</span>
+                <span class="ak-flavor-num">01 / 04</span>
+              </div>
+
+              <div class="ak-flavor-visual">
+                <img src="assets/kool-rose.jpg" alt="Amul Kool Rose bottle with dynamic pink milk splash and petals" />
+              </div>
+
+              <div class="ak-flavor-info">
+                <h3 class="ak-flavor-name">Kool Rose</h3>
+                <p class="ak-flavor-desc">Fragrant floral notes meet velvety double-toned milk — the unmistakable blush classic loved across generations.</p>
+                <div class="ak-flavor-meta">
+                  <span class="ak-flavor-note">180 ml · 135 kcal · ₹25</span>
+                  <span class="ak-flavor-cta">
+                    <span>Inspect</span>
+                    <span class="ak-flavor-cta-circle" aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Kesar Card -->
+            <button type="button" class="ak-flavor-card ak-flavor-card--kesar" data-tilt-card data-flavour-key="kesar" data-reveal style="--reveal-delay: 120ms" aria-label="Inspect Kool Kesar tasting notes">
+              <div class="ak-flavor-glare" aria-hidden="true"></div>
+              <span class="ak-flavor-watermark" aria-hidden="true">KESAR</span>
+
+              <div class="ak-flavor-top">
+                <span class="ak-flavor-tag">Royal Saffron</span>
+                <span class="ak-flavor-num">02 / 04</span>
+              </div>
+
+              <div class="ak-flavor-body">
+                <div class="ak-flavor-info">
+                  <h3 class="ak-flavor-name">Kool Kesar</h3>
+                  <p class="ak-flavor-desc">Golden saffron warmth steeped into silky chilled milk for festive richness.</p>
+                  <div class="ak-flavor-meta">
+                    <span class="ak-flavor-note">140 kcal · ₹25</span>
+                    <span class="ak-flavor-cta-circle" aria-hidden="true">→</span>
+                  </div>
+                </div>
+                <div class="ak-flavor-visual">
+                  <img src="assets/kool-kesar.jpg" alt="Amul Kool Kesar golden saffron milk bottle with splash" />
+                </div>
+              </div>
+            </button>
+
+            <!-- Elaichi Card -->
+            <button type="button" class="ak-flavor-card ak-flavor-card--elaichi" data-tilt-card data-flavour-key="elaichi" data-reveal style="--reveal-delay: 200ms" aria-label="Inspect Kool Elaichi tasting notes">
+              <div class="ak-flavor-glare" aria-hidden="true"></div>
+              <span class="ak-flavor-watermark" aria-hidden="true">ELAICHI</span>
+
+              <div class="ak-flavor-top">
+                <span class="ak-flavor-tag">Green Cardamom</span>
+                <span class="ak-flavor-num">03 / 04</span>
+              </div>
+
+              <div class="ak-flavor-body">
+                <div class="ak-flavor-info">
+                  <h3 class="ak-flavor-name">Kool Elaichi</h3>
+                  <p class="ak-flavor-desc">Aromatic crushed cardamom meets cool, smooth dairy for an effortless afternoon lift.</p>
+                  <div class="ak-flavor-meta">
+                    <span class="ak-flavor-note">134 kcal · ₹25</span>
+                    <span class="ak-flavor-cta-circle" aria-hidden="true">→</span>
+                  </div>
+                </div>
+                <div class="ak-flavor-visual">
+                  <img src="assets/kool-elaichi.jpg" alt="Amul Kool Elaichi green cardamom milk bottle with splash" />
+                </div>
+              </div>
+            </button>
+
+            <!-- Badam Full-Width Showcase Feature Card -->
+            <button type="button" class="ak-flavor-card ak-flavor-card--badam" data-tilt-card data-flavour-key="badam" data-reveal style="--reveal-delay: 140ms" aria-label="Inspect Kool Badam tasting notes">
+              <div class="ak-flavor-glare" aria-hidden="true"></div>
+              <span class="ak-flavor-watermark" aria-hidden="true">BADAM</span>
+
+              <div class="ak-flavor-info-col">
+                <div class="ak-flavor-top">
+                  <span class="ak-flavor-tag">Roasted Almond</span>
+                  <span class="ak-flavor-num">04 / 04</span>
+                </div>
+                <div class="ak-flavor-info">
+                  <h3 class="ak-flavor-name">Kool Badam</h3>
+                  <p class="ak-flavor-desc">Velvety roasted almond goodness folded into chilled Amul milk — deeply comforting, naturally satisfying, and made to sip slowly over ice.</p>
+                </div>
+                <div class="ak-badam-notes">
+                  <span class="ak-pill-chip">5.8g Protein</span>
+                  <span class="ak-pill-chip">Nutty &amp; Silky</span>
+                  <span class="ak-pill-chip">Serve 4–6°C</span>
+                </div>
+                <div class="ak-flavor-meta">
+                  <span class="ak-flavor-note">180 ml · 144 kcal · ₹25</span>
+                  <span class="ak-flavor-cta">
+                    <span>Inspect Tasting Notes</span>
+                    <span class="ak-flavor-cta-circle" aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="ak-flavor-visual">
+                <img src="assets/kool-badam.jpg" alt="Amul Kool Badam roasted almond milk bottle with flying almond slivers" />
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. WHY AMUL KOOL — Sticky Editorial Pour + Storytelling + Interactive Nutrition -->
+      <section class="ak-why" id="craft" aria-labelledby="why-title">
+        <div class="ak-container ak-why-grid">
+          <div class="ak-why-sticky">
+            <div class="ak-why-photo" data-reveal="clip">
+              <img src="assets/pour-rose.jpg" alt="Silky blush pink rose milk pouring into a condensation-beaded fluted crystal glass over ice" data-parallax="38" />
+              <div class="ak-why-photo-caption">
+                <div>
+                  <strong>Zero Fizz. Pure Silk.</strong>
+                  <span>Double-toned dairy richness in every glass.</span>
+                </div>
+                <span style="font-family: var(--ak-font-mono); font-size: 0.78rem; color: #f9a9bf;">4°C</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ak-why-content">
+            <div>
+              <span class="ak-eyebrow" data-reveal>Why Amul Kool</span>
+              <h2 class="ak-section-title" id="why-title" data-reveal style="--reveal-delay: 80ms">
+                Honest taste, <span class="ak-serif-em">no shortcuts.</span>
+              </h2>
+            </div>
+
+            <div class="ak-pillars">
+              <article class="ak-pillar" data-reveal style="--reveal-delay: 60ms">
+                <div class="ak-pillar-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2c3 4 6 7 6 11a6 6 0 1 1-12 0c0-4 3-7 6-11z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="ak-pillar-head">
+                    <h3>Cooperative Farm Milk</h3>
+                    <span class="ak-pillar-index">01</span>
+                  </div>
+                  <p>Made with 88% real double-toned milk sourced from Amul’s trusted Gujarat dairy cooperatives — never watered-down imitation creamers.</p>
+                </div>
+              </article>
+
+              <article class="ak-pillar" data-reveal style="--reveal-delay: 120ms">
+                <div class="ak-pillar-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="ak-pillar-head">
+                    <h3>UHT Pure. Zero Preservatives.</h3>
+                    <span class="ak-pillar-index">02</span>
+                  </div>
+                  <p>Flash-sterilized at ultra-high temperature and locked inside food-grade recyclable PET so it stays fresh for 180 days right in your pantry.</p>
+                </div>
+              </article>
+
+              <article class="ak-pillar" data-reveal style="--reveal-delay: 180ms">
+                <div class="ak-pillar-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v3M12 18v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M3 12h3M18 12h3" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="ak-pillar-head">
+                    <h3>Balanced Floral Refreshment</h3>
+                    <span class="ak-pillar-index">03</span>
+                  </div>
+                  <p>Delicate rose sharbat aroma balanced against crisp, creamy dairy warmth — refreshing afternoon energy without artificial caffeine or soda fizz.</p>
+                </div>
+              </article>
+
+              <article class="ak-pillar" data-reveal style="--reveal-delay: 240ms">
+                <div class="ak-pillar-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="ak-pillar-head">
+                    <h3>Always Around the Corner</h3>
+                    <span class="ak-pillar-index">04</span>
+                  </div>
+                  <p>Chilled and waiting in over 500,000 Amul Parlours, railway kiosks, supermarkets, and quick-commerce apps across India.</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Interactive Nutrition Ledger -->
+            <div class="ak-nutrition-card" id="nutrition" data-reveal style="--reveal-delay: 140ms">
+              <div class="ak-nutrition-head">
+                <h3>Nutrition Breakdown</h3>
+                <div class="ak-toggle-group" role="group" aria-label="Serving size toggle">
+                  <button type="button" class="ak-toggle-btn is-active" data-nutri-mode="180">Per 180 ml Bottle</button>
+                  <button type="button" class="ak-toggle-btn" data-nutri-mode="100">Per 100 ml</button>
+                </div>
+              </div>
+
+              <div class="ak-nutri-list">
+                <div class="ak-nutri-row" data-nutri-100="75 kcal" data-nutri-180="135 kcal" data-pct-100="38" data-pct-180="68">
+                  <div class="ak-nutri-labels"><span>Energy</span><span class="ak-nutri-val">135 kcal</span></div>
+                  <div class="ak-nutri-track"><div class="ak-nutri-bar" style="--bar-pct: 68%"></div></div>
+                </div>
+                <div class="ak-nutri-row" data-nutri-100="3.0 g" data-nutri-180="5.4 g" data-pct-100="30" data-pct-180="54">
+                  <div class="ak-nutri-labels"><span>Dairy Protein</span><span class="ak-nutri-val">5.4 g</span></div>
+                  <div class="ak-nutri-track"><div class="ak-nutri-bar" style="--bar-pct: 54%"></div></div>
+                </div>
+                <div class="ak-nutri-row" data-nutri-100="110 mg" data-nutri-180="198 mg" data-pct-100="44" data-pct-180="80">
+                  <div class="ak-nutri-labels"><span>Calcium</span><span class="ak-nutri-val">198 mg</span></div>
+                  <div class="ak-nutri-track"><div class="ak-nutri-bar" style="--bar-pct: 80%"></div></div>
+                </div>
+                <div class="ak-nutri-row" data-nutri-100="12.5 g" data-nutri-180="22.5 g" data-pct-100="42" data-pct-180="74">
+                  <div class="ak-nutri-labels"><span>Total Carbohydrate</span><span class="ak-nutri-val">22.5 g</span></div>
+                  <div class="ak-nutri-track"><div class="ak-nutri-bar" style="--bar-pct: 74%"></div></div>
+                </div>
+                <div class="ak-nutri-row" data-nutri-100="1.5 g" data-nutri-180="2.7 g" data-pct-100="18" data-pct-180="32">
+                  <div class="ak-nutri-labels"><span>Total Fat</span><span class="ak-nutri-val">2.7 g</span></div>
+                  <div class="ak-nutri-track"><div class="ak-nutri-bar" style="--bar-pct: 32%"></div></div>
+                </div>
+              </div>
+
+              <p class="ak-ingredients-line">
+                <strong>Ingredients:</strong> Double Toned Milk, Sugar, Permitted Stabilizer (INS 407), Nature-Identical Rose Flavouring Substances, Permitted Synthetic Food Colour (INS 122). Contains Milk. Shake well before opening.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. INTERACTIVE EXPERIENCE — Scroll-Choreographed "4°C Ritual" + Pack Selector -->
+      <section class="ak-experience" id="experience" aria-labelledby="exp-title">
+        <div class="ak-kinetic-bg" aria-hidden="true">
+          <div class="ak-kinetic-line" data-kinetic-dir="1">POUR · CHILL · SIP · POUR · CHILL ·</div>
+          <div class="ak-kinetic-line" data-kinetic-dir="-1">PURE DAIRY · FRAGRANT ROSE · 4°C ·</div>
+          <div class="ak-kinetic-line" data-kinetic-dir="1">AMUL KOOL · REFRESHINGLY REAL ·</div>
+        </div>
+
+        <div class="ak-droplet ak-droplet--1" data-float-speed="-70" aria-hidden="true"></div>
+        <div class="ak-droplet ak-droplet--2" data-float-speed="55" aria-hidden="true"></div>
+        <div class="ak-droplet ak-droplet--3" data-float-speed="-50" aria-hidden="true"></div>
+        <div class="ak-droplet ak-droplet--4" data-float-speed="80" aria-hidden="true"></div>
+
+        <div class="ak-container ak-exp-inner">
+          <div class="ak-exp-grid">
+            <div class="ak-exp-copy">
+              <span class="ak-eyebrow ak-eyebrow--light" data-reveal>Interactive Tasting Dial</span>
+              <h2 class="ak-exp-title" id="exp-title" data-reveal style="--reveal-delay: 80ms">
+                Dial in the <span class="ak-serif-em">perfect chill.</span>
+              </h2>
+              <p class="ak-exp-desc" data-reveal style="--reveal-delay: 160ms">
+                Temperature transforms how rose aroma and milk creaminess meet on your palate. Tap a chill level below to explore the tasting curve.
+              </p>
+
+              <div class="ak-temp-controls" role="group" aria-label="Choose serving temperature" data-reveal style="--reveal-delay: 240ms">
+                <button type="button" class="ak-temp-btn" data-temp-btn="28" aria-pressed="false">28°C · Pantry</button>
+                <button type="button" class="ak-temp-btn" data-temp-btn="12" aria-pressed="false">12°C · Cool</button>
+                <button type="button" class="ak-temp-btn is-active" data-temp-btn="4" aria-pressed="true">4°C · Ideal</button>
+                <button type="button" class="ak-temp-btn" data-temp-btn="2" aria-pressed="false">2°C · Frosty</button>
+              </div>
+            </div>
+
+            <div class="ak-chill-card" data-reveal="scale" style="--reveal-delay: 180ms">
+              <div class="ak-chill-ring" id="chillRing">
+                <div class="ak-chill-readout">
+                  <span class="ak-chill-temp" id="chillTemp">4°C</span>
+                  <span class="ak-chill-badge" id="chillBadge">Sweet Spot</span>
+                </div>
+              </div>
+
+              <div class="ak-chill-verdict">
+                <h3 id="chillTitle">Pure peak refreshment</h3>
+                <p id="chillDesc">Condensation beads on the bottle, rose petals taste crisp and bright, and every cold sip cools you from the first gulp to the last drop.</p>
+              </div>
+
+              <div class="ak-chill-bars">
+                <div class="ak-chill-stat">
+                  <span>Aroma</span>
+                  <strong id="chillAroma">Vibrant</strong>
+                </div>
+                <div class="ak-chill-stat">
+                  <span>Texture</span>
+                  <strong id="chillTexture">Velvety</strong>
+                </div>
+                <div class="ak-chill-stat">
+                  <span>Refresh</span>
+                  <strong id="chillRefresh">10 / 10</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pack Picker Strip (preserves working selection behavior!) -->
+          <div class="ak-packs-panel" id="packs">
+            <div class="ak-packs-head">
+              <div>
+                <span class="ak-eyebrow ak-eyebrow--light">Stock the Fridge</span>
+                <h3 style="margin-top: 8px;">Pick your chilled pack</h3>
+              </div>
+              <div class="ak-pack-status" role="status" aria-live="polite">
+                <span class="ak-pack-status-dot" aria-hidden="true"></span>
+                <span id="pack-selection-status">Selected: 6-Pack Cooler Bundle (₹150)</span>
+              </div>
+            </div>
+
+            <div class="ak-packs-grid">
+              <article class="ak-pack-card" data-reveal style="--reveal-delay: 60ms">
+                <div class="ak-pack-top">
+                  <div>
+                    <h4>Single Bottle</h4>
+                    <div class="ak-pack-price">180 ml PET · ₹25</div>
+                  </div>
+                </div>
+                <p>Grab-and-go refreshment from neighborhood kirana stores, railway kiosks, and Amul Parlours.</p>
+                <button type="button" class="ak-btn ak-btn--ghost" data-pack-btn="Single Bottle (180 ml) — ₹25">Select Single</button>
+              </article>
+
+              <article class="ak-pack-card is-selected" data-reveal style="--reveal-delay: 140ms">
+                <div class="ak-pack-top">
+                  <div>
+                    <h4>6-Pack Cooler</h4>
+                    <div class="ak-pack-price">6 × 180 ml · ₹150</div>
+                  </div>
+                  <span class="ak-pack-badge">Popular</span>
+                </div>
+                <p>Keep the fridge chilled all week long with six frosty bottles ready whenever summer hits.</p>
+                <button type="button" class="ak-btn ak-btn--light" data-pack-btn="6-Pack Cooler Bundle (6 × 180 ml) — ₹150">Order 6-Pack</button>
+              </article>
+
+              <article class="ak-pack-card" data-reveal style="--reveal-delay: 220ms">
+                <div class="ak-pack-top">
+                  <div>
+                    <h4>Family Case</h4>
+                    <div class="ak-pack-price">24 × 180 ml · ₹580</div>
+                  </div>
+                </div>
+                <p>Built for festive evenings, house parties, and office pantries — shelf-stable until you chill it.</p>
+                <button type="button" class="ak-btn ak-btn--ghost" data-pack-btn="Family Case (24 × 180 ml) — ₹580">Select 24-Pack</button>
+              </article>
+            </div>
+
+            <!-- Quick Reserve Order Form (saved to Firebase Firestore `orders` collection) -->
+            <form class="ak-order-panel" id="akOrderForm" data-reveal style="--reveal-delay: 180ms">
+              <div class="ak-order-head">
+                <div>
+                  <span class="ak-eyebrow ak-eyebrow--light">Direct Database Order</span>
+                  <h4>Reserve your chilled pack</h4>
+                  <p class="ak-order-sub" id="akOrderPackLabel">6-Pack Cooler Bundle (6 × 180 ml) — ₹150</p>
+                </div>
+                <div class="ak-order-total-box">
+                  <span>Estimated Total</span>
+                  <strong id="akOrderTotal">₹150</strong>
+                </div>
+              </div>
+
+              <div class="ak-order-grid">
+                <label class="ak-field">
+                  <span>Flavour</span>
+                  <select id="akOrderFlavour" name="flavour">
+                    <option value="Kool Rose">Kool Rose</option>
+                    <option value="Kool Kesar">Kool Kesar</option>
+                    <option value="Kool Elaichi">Kool Elaichi</option>
+                    <option value="Kool Badam">Kool Badam</option>
+                  </select>
+                </label>
+
+                <label class="ak-field">
+                  <span>Quantity</span>
+                  <div class="ak-qty-control">
+                    <button type="button" class="ak-qty-btn" data-qty-step="-1" aria-label="Decrease quantity">−</button>
+                    <input id="akOrderQty" name="quantity" type="number" min="1" max="20" value="1" inputmode="numeric" />
+                    <button type="button" class="ak-qty-btn" data-qty-step="1" aria-label="Increase quantity">+</button>
+                  </div>
+                </label>
+
+                <label class="ak-field">
+                  <span>Your Name</span>
+                  <input id="akOrderName" name="customerName" type="text" placeholder="e.g. Aarav Patel" autocomplete="name" required />
+                </label>
+
+                <label class="ak-field">
+                  <span>Mobile Number</span>
+                  <input id="akOrderPhone" name="phone" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit number" autocomplete="tel-national" required />
+                </label>
+
+                <label class="ak-field">
+                  <span>Pincode</span>
+                  <input id="akOrderPincode" name="pincode" type="text" maxlength="6" inputmode="numeric" placeholder="e.g. 388001" autocomplete="postal-code" required />
+                </label>
+
+                <label class="ak-field">
+                  <span>Payment Mode</span>
+                  <select id="akOrderPayment" name="paymentMethod">
+                    <option value="COD">Cash on Delivery</option>
+                    <option value="UPI">UPI on Delivery</option>
+                  </select>
+                </label>
+
+                <label class="ak-field ak-field--wide">
+                  <span>Delivery Address</span>
+                  <input id="akOrderAddress" name="address" type="text" placeholder="House/Flat, Street, Landmark, City" autocomplete="street-address" required />
+                </label>
+
+                <div class="ak-order-submit-wrap">
+                  <button type="submit" class="ak-btn ak-btn--light" id="akOrderSubmit">
+                    <span>Place Order</span>
+                    <span class="ak-btn-arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ak-order-footer-row">
+                <p class="ak-order-feedback" id="akOrderFeedback" role="status" aria-live="polite">
+                  Orders are stored securely in Firebase Cloud Firestore.
+                </p>
+                <div class="ak-order-auth-note" id="akOrderAuthNote">
+                  <span>Ordering as Guest</span>
+                  <button type="button" class="ak-inline-link" id="akOrderSignInLink">Sign in to track orders</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. LIFESTYLE / BRAND STORY — Golden-Hour Editorial Magazine -->
+      <section class="ak-story" id="story" aria-labelledby="story-title">
+        <div class="ak-container">
+          <div class="ak-section-head">
+            <div>
+              <span class="ak-eyebrow" data-reveal>Everyday Rituals</span>
+              <h2 class="ak-section-title" id="story-title" data-reveal style="--reveal-delay: 80ms">
+                Made for the warm <span class="ak-serif-em">Indian afternoon.</span>
+              </h2>
+            </div>
+            <p class="ak-section-sub" data-reveal style="--reveal-delay: 160ms">
+              From sunlit terraces and study desks to long train journeys, an ice-cold bottle of Amul Kool turns ordinary pauses into sweet memories.
+            </p>
+          </div>
+
+          <figure class="ak-story-banner" data-reveal="clip">
+            <img src="assets/lifestyle-summer.jpg" alt="Chilled bottles of rose milk resting in crushed ice beside tall sunlit glasses on a travertine terrace table" data-parallax="44" />
+            <figcaption class="ak-story-overlay">
+              <blockquote class="ak-story-quote">
+                “Nothing cools a golden-hour terrace quite like crushed ice and fragrant rose milk.”
+              </blockquote>
+              <span class="ak-story-credit">Summer Edition · Anand Dairy Craft</span>
+            </figcaption>
+          </figure>
+
+          <div class="ak-moments-grid">
+            <article class="ak-moment-card" data-reveal style="--reveal-delay: 60ms">
+              <span class="ak-moment-time">02:30 PM · Post-Commute</span>
+              <h3>The Instant Cool-Down</h3>
+              <p>Step out of the heat, twist the signature cobalt cap, and let velvety chilled milk wash away the rush in seconds.</p>
+              <span class="ak-moment-foot">Best paired with Kool Rose at 4°C</span>
+            </article>
+
+            <article class="ak-moment-card" data-reveal style="--reveal-delay: 150ms">
+              <span class="ak-moment-time">04:45 PM · Study &amp; Desk</span>
+              <h3>Calm Afternoon Fuel</h3>
+              <p>Skip jittery caffeine crashes. Real dairy protein and gentle sweetness keep focus steady through late lectures and work sprints.</p>
+              <span class="ak-moment-foot">Best paired with Kool Badam</span>
+            </article>
+
+            <article class="ak-moment-card" data-reveal style="--reveal-delay: 240ms">
+              <span class="ak-moment-time">07:15 PM · Weekend Table</span>
+              <h3>Shared Over Ice</h3>
+              <p>Nestle a 6-pack inside a bowl of crushed ice with fresh petals and tall fluted glasses when friends drop by unannounced.</p>
+              <span class="ak-moment-foot">Best paired with Kesar &amp; Elaichi</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5B. COMMUNITY REVIEWS — Live Firestore `reviews` Collection -->
+      <section class="ak-reviews" id="reviews" aria-labelledby="reviews-title">
+        <div class="ak-container">
+          <div class="ak-section-head">
+            <div>
+              <span class="ak-eyebrow" data-reveal>Community Voices</span>
+              <h2 class="ak-section-title" id="reviews-title" data-reveal style="--reveal-delay: 80ms">
+                Loved in every <span class="ak-serif-em">chilled sip.</span>
+              </h2>
+            </div>
+            <p class="ak-section-sub" data-reveal style="--reveal-delay: 160ms">
+              Real notes saved live in Cloud Firestore. Sign in to share your favourite Amul Kool flavour and rating.
+            </p>
+          </div>
+
+          <div class="ak-reviews-layout">
+            <div class="ak-reviews-feed" id="akReviewsFeed" aria-live="polite">
+              <div class="ak-reviews-empty">Loading community reviews…</div>
+            </div>
+
+            <form class="ak-review-form" id="akReviewForm" data-reveal style="--reveal-delay: 140ms">
+              <div class="ak-review-form-head">
+                <h3>Share your sip</h3>
+                <p id="akReviewAuthHint">Sign in with your account to publish a review.</p>
+              </div>
+
+              <label class="ak-field-dark">
+                <span>Flavour</span>
+                <select id="akReviewFlavour" name="flavour">
+                  <option value="Kool Rose">Kool Rose</option>
+                  <option value="Kool Kesar">Kool Kesar</option>
+                  <option value="Kool Elaichi">Kool Elaichi</option>
+                  <option value="Kool Badam">Kool Badam</option>
+                </select>
+              </label>
+
+              <div class="ak-field-dark">
+                <span>Rating</span>
+                <div class="ak-star-picker" role="radiogroup" aria-label="Rate out of 5 stars">
+                  <button type="button" class="ak-star-btn is-on" data-rating="1" aria-label="1 star">★</button>
+                  <button type="button" class="ak-star-btn is-on" data-rating="2" aria-label="2 stars">★</button>
+                  <button type="button" class="ak-star-btn is-on" data-rating="3" aria-label="3 stars">★</button>
+                  <button type="button" class="ak-star-btn is-on" data-rating="4" aria-label="4 stars">★</button>
+                  <button type="button" class="ak-star-btn is-on" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+              </div>
+
+              <label class="ak-field-dark">
+                <span>Your Review</span>
+                <textarea id="akReviewComment" name="comment" rows="3" maxlength="280" placeholder="Tell everyone how you chill it…" required></textarea>
+              </label>
+
+              <button type="submit" class="ak-btn ak-btn--navy" id="akReviewSubmit">
+                <span>Post Review</span>
+                <span class="ak-btn-arrow" aria-hidden="true">→</span>
+              </button>
+
+              <p class="ak-review-feedback" id="akReviewFeedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FINAL CTA — Midnight Navy Flagship Finale + 3D Bottle Quartet -->
+      <section class="ak-cta" id="locate" aria-labelledby="cta-title">
+        <div class="ak-container ak-cta-grid">
+          <div class="ak-cta-copy">
+            <span class="ak-eyebrow ak-eyebrow--light" data-reveal>Available Nationwide</span>
+            <h2 class="ak-cta-title" id="cta-title" data-reveal style="--reveal-delay: 80ms">
+              Open Cold.
+              <span class="ak-serif-em">Taste Home.</span>
+            </h2>
+            <p class="ak-cta-desc" data-reveal style="--reveal-delay: 160ms">
+              Chilled Amul Kool bottles are stocked across 500,000+ Amul Parlours, local grocers, and quick-delivery apps. Check stock at your pincode right now.
+            </p>
+
+            <form class="ak-locator" id="pincode-form" data-reveal style="--reveal-delay: 240ms">
+              <label for="pincode-input" class="ak-locator-label">Delivery or Store Pincode</label>
+              <div class="ak-locator-row">
+                <input id="pincode-input" class="ak-locator-input" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 388001" autocomplete="postal-code" />
+                <button type="submit" class="ak-btn ak-btn--light">
+                  <span>Check Stock</span>
+                  <span class="ak-btn-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+              <p id="pincode-result" class="ak-locator-result">Available in 180 ml single bottles &amp; 6-packs at Amul Parlours.</p>
+            </form>
+          </div>
+
+          <div class="ak-lineup-stage" aria-label="Amul Kool full flavour bottle quartet" data-reveal="scale" style="--reveal-delay: 200ms">
+            <div class="ak-lineup-card ak-lineup-card--1">
+              <img src="assets/kool-elaichi.jpg" alt="Amul Kool Elaichi bottle" />
+            </div>
+            <div class="ak-lineup-card ak-lineup-card--2">
+              <img src="assets/kool-rose.jpg" alt="Amul Kool Rose bottle" />
+            </div>
+            <div class="ak-lineup-card ak-lineup-card--3">
+              <img src="assets/kool-kesar.jpg" alt="Amul Kool Kesar bottle" />
+            </div>
+            <div class="ak-lineup-card ak-lineup-card--4">
+              <img src="assets/kool-badam.jpg" alt="Amul Kool Badam bottle" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PREMIUM FOOTER -->
+      <footer class="ak-footer">
+        <div class="ak-container">
+          <div class="ak-footer-top">
+            <div class="ak-footer-brand">
+              <div class="ak-footer-logo">
+                <span class="ak-footer-mark" aria-hidden="true">AK</span>
+                <span class="ak-footer-wordmark">Amul Kool</span>
+              </div>
+              <p>The Taste of India, chilled to perfection. Crafted by Gujarat Cooperative Milk Marketing Federation Ltd., Anand, Gujarat.</p>
+              <div class="ak-socials" aria-label="Social media">
+                <a href="https://www.instagram.com/amul_india/" target="_blank" rel="noopener noreferrer" class="ak-social-link" aria-label="Instagram">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
+                </a>
+                <a href="https://x.com/Amul_Coop" target="_blank" rel="noopener noreferrer" class="ak-social-link" aria-label="X">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+                </a>
+                <a href="https://www.youtube.com/@AmulTheTasteofIndia" target="_blank" rel="noopener noreferrer" class="ak-social-link" aria-label="YouTube">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" /><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" /></svg>
+                </a>
+                <a href="https://www.facebook.com/amul.coop" target="_blank" rel="noopener noreferrer" class="ak-social-link" aria-label="Facebook">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="ak-footer-col">
+              <h4>Explore</h4>
+              <ul>
+                <li><a href="#intro">Our Story</a></li>
+                <li><a href="#flavors">Flavour Range</a></li>
+                <li><a href="#craft">Why Amul Kool</a></li>
+                <li><a href="#nutrition">Nutrition Facts</a></li>
+              </ul>
+            </div>
+
+            <div class="ak-footer-col">
+              <h4>Flavours</h4>
+              <ul>
+                <li><a href="#flavors">Kool Rose</a></li>
+                <li><a href="#flavors">Kool Kesar</a></li>
+                <li><a href="#flavors">Kool Elaichi</a></li>
+                <li><a href="#flavors">Kool Badam</a></li>
+              </ul>
+            </div>
+
+            <div class="ak-footer-col">
+              <h4>Experience</h4>
+              <ul>
+                <li><a href="#experience">The 4°C Ritual</a></li>
+                <li><a href="#packs">Pack Sizes</a></li>
+                <li><a href="#story">Everyday Moments</a></li>
+                <li><a href="#locate">Store Locator</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ak-footer-bottom">
+            <span>© 2026 Gujarat Cooperative Milk Marketing Federation Ltd. (Anand, India). All rights reserved.</span>
+            <a href="#top" class="ak-back-top">
+              <span>Back to Top</span>
+              <span aria-hidden="true">↑</span>
+            </a>
+          </div>
+        </div>
+        <div class="ak-footer-watermark" aria-hidden="true">AMUL KOOL</div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Flavour Detail Modal -->
+  <div class="ak-modal" id="flavourModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalFlavourTitle">
+    <div class="ak-modal-backdrop"></div>
+    <div class="ak-modal-dialog">
+      <button type="button" class="ak-modal-close" aria-label="Close flavour details">✕</button>
+      <div class="ak-modal-media">
+        <img id="modalFlavourImg" src="assets/kool-rose.jpg" alt="Amul Kool Rose chilled bottle" />
+      </div>
+      <div class="ak-modal-body">
+        <span class="ak-eyebrow" id="modalFlavourTag">Signature Icon</span>
+        <h2 id="modalFlavourTitle">Kool Rose</h2>
+        <p id="modalFlavourDesc"></p>
+        <div class="ak-modal-specs">
+          <div class="ak-modal-spec"><span>Best Served</span><strong id="modalFlavourServe"></strong></div>
+          <div class="ak-modal-spec"><span>Pack &amp; MRP</span><strong id="modalFlavourPack"></strong></div>
+          <div class="ak-modal-spec"><span>Dairy Protein</span><strong id="modalFlavourProtein"></strong></div>
+          <div class="ak-modal-spec"><span>Energy</span><strong id="modalFlavourEnergy"></strong></div>
+        </div>
+        <div class="ak-modal-spec"><span>Tasting Notes</span><strong id="modalFlavourNotes"></strong></div>
+        <button type="button" class="ak-modal-like-btn" id="modalLikeBtn" aria-pressed="false">
+          <svg class="ak-like-heart" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span id="modalLikeLabel">Love this flavour</span>
+          <span class="ak-like-count" id="modalLikeCount">—</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Authentication Modal (Sign In / Sign Up / Reset) -->
+  <div class="ak-modal ak-auth-modal" id="akAuthModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="akAuthHeading">
+    <div class="ak-modal-backdrop" data-close-auth></div>
+    <div class="ak-auth-dialog">
+      <button type="button" class="ak-modal-close" data-close-auth aria-label="Close sign in dialog">✕</button>
+      <div class="ak-auth-head">
+        <span class="ak-eyebrow">Amul Kool Account</span>
+        <h2 id="akAuthHeading">Welcome back</h2>
+        <p id="akAuthSub">Sign in to track chilled orders, save delivery details, and share reviews.</p>
+      </div>
+
+      <div class="ak-auth-tabs" role="tablist" aria-label="Authentication modes">
+        <button type="button" class="ak-auth-tab is-active" role="tab" aria-selected="true" data-auth-tab="signin">Sign In</button>
+        <button type="button" class="ak-auth-tab" role="tab" aria-selected="false" data-auth-tab="signup">Create Account</button>
+        <button type="button" class="ak-auth-tab" role="tab" aria-selected="false" data-auth-tab="reset">Reset</button>
+      </div>
+
+      <form class="ak-auth-form" id="akAuthForm">
+        <label class="ak-field-dark" id="akAuthNameField" hidden>
+          <span>Full Name</span>
+          <input id="akAuthName" type="text" placeholder="e.g. Aarav Patel" autocomplete="name" />
+        </label>
+
+        <label class="ak-field-dark">
+          <span>Email Address</span>
+          <input id="akAuthEmail" type="email" placeholder="you@example.com" autocomplete="email" required />
+        </label>
+
+        <label class="ak-field-dark" id="akAuthPassField">
+          <span>Password</span>
+          <input id="akAuthPassword" type="password" placeholder="At least 6 characters" autocomplete="current-password" minlength="6" />
+        </label>
+
+        <button type="submit" class="ak-btn ak-btn--primary ak-auth-submit" id="akAuthSubmitBtn">
+          <span id="akAuthSubmitLabel">Sign In</span>
+          <span class="ak-btn-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <p class="ak-auth-feedback" id="akAuthFeedback" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="ak-auth-divider"><span>or</span></div>
+
+      <button type="button" class="ak-google-btn" id="akGoogleAuthBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Account, Orders & Profile Slide-Over Drawer -->
+  <div class="ak-drawer" id="akAccountDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="akAccountName">
+    <div class="ak-drawer-backdrop" data-close-drawer></div>
+    <aside class="ak-drawer-panel">
+      <div class="ak-drawer-head">
+        <div class="ak-account-identity">
+          <span class="ak-account-avatar" id="akAccountAvatar" aria-hidden="true">AK</span>
+          <div>
+            <h2 id="akAccountName">Guest</h2>
+            <p id="akAccountEmail">Not signed in</p>
+          </div>
+        </div>
+        <button type="button" class="ak-drawer-close" data-close-drawer aria-label="Close account panel">✕</button>
+      </div>
+
+      <div class="ak-drawer-tabs" role="tablist" aria-label="Account sections">
+        <button type="button" class="ak-drawer-tab is-active" role="tab" aria-selected="true" data-drawer-tab="orders">My Orders</button>
+        <button type="button" class="ak-drawer-tab" role="tab" aria-selected="false" data-drawer-tab="profile">Profile</button>
+        <button type="button" class="ak-drawer-tab" role="tab" aria-selected="false" data-drawer-tab="favs">Favourites</button>
+      </div>
+
+      <div class="ak-drawer-body">
+        <!-- Tab 1: Live Orders -->
+        <div class="ak-drawer-pane is-active" id="akPaneOrders">
+          <div id="akOrdersList" class="ak-orders-list">
+            <div class="ak-drawer-empty">No orders yet. Pick a chilled pack to reserve your first delivery.</div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Saved Profile -->
+        <div class="ak-drawer-pane" id="akPaneProfile">
+          <form class="ak-profile-form" id="akProfileForm">
+            <label class="ak-field-dark">
+              <span>Full Name</span>
+              <input id="akProfileName" type="text" placeholder="Your name" required />
+            </label>
+            <label class="ak-field-dark">
+              <span>Default Mobile Number</span>
+              <input id="akProfilePhone" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit mobile" />
+            </label>
+            <label class="ak-field-dark">
+              <span>Default Pincode</span>
+              <input id="akProfilePincode" type="text" maxlength="6" inputmode="numeric" placeholder="e.g. 388001" />
+            </label>
+            <label class="ak-field-dark">
+              <span>Default Delivery Address</span>
+              <textarea id="akProfileAddress" rows="3" placeholder="House/Flat, Street, City"></textarea>
+            </label>
+            <button type="submit" class="ak-btn ak-btn--navy" id="akProfileSaveBtn">
+              <span>Save Profile</span>
+            </button>
+            <p class="ak-auth-feedback" id="akProfileFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <!-- Tab 3: Saved Favourites -->
+        <div class="ak-drawer-pane" id="akPaneFavs">
+          <div id="akFavsList" class="ak-favs-list">
+            <div class="ak-drawer-empty">Tap the heart inside any flavour popup to save your favourites here.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ak-drawer-foot">
+        <button type="button" class="ak-btn ak-btn--ghost ak-signout-btn" id="akSignOutBtn">Sign Out</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="experience.js"></script>
+  <script type="module" src="firebase-db.js"></script>
+</body>
+</html>

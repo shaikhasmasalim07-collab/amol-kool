@@ -1,0 +1,19 @@
+# Large source archive (extracted frames are already in /frames)
+*.zip
+
+# Legacy/unused prototype files
+amil stitch/
+amul stitch.html
+
+# Vercel & local caches
+.vercel/
+node_modules/
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

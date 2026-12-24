@@ -1,0 +1,97 @@
+rules_version = '2';
+
+// Paste these rules into:
+// Firebase Console -> amol-kool -> Firestore Database -> Rules -> Publish
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. User profiles: private to the signed-in owner. Cannot self-promote role.
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.get('role', 'customer') == 'customer';
+      allow update: if request.auth != null
+        && request.auth.uid == uid
+        && (!('role' in resource.data) || request.resource.data.role == resource.data.role);
+      allow delete: if false;
+    }
+
+    // 2. Pack orders:
+    //    - Anyone can create a valid 'pending' order (guests have userId == null; signed-in must match auth.uid).
+    //    - Signed-in owners can read their own orders and cancel their own 'pending' orders.
+    match /orders/{orderId} {
+      allow create: if request.resource.data.keys().hasAll([
+          'userId', 'packLabel', 'flavour', 'quantity', 'unitPrice',
+          'totalPrice', 'customerName', 'phone', 'pincode', 'address',
+          'paymentMethod', 'status', 'createdAt'
+        ])
+        && (
+          (request.auth == null && request.resource.data.userId == null) ||
+          (request.auth != null && request.resource.data.userId == request.auth.uid)
+        )
+        && request.resource.data.customerName is string
+        && request.resource.data.customerName.size() >= 2
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^[6-9][0-9]{9}$')
+        && request.resource.data.pincode is string
+        && request.resource.data.pincode.matches('^[0-9]{6}$')
+        && request.resource.data.address is string
+        && request.resource.data.address.size() >= 5
+        && request.resource.data.quantity is int
+        && request.resource.data.quantity >= 1
+        && request.resource.data.quantity <= 20
+        && request.resource.data.paymentMethod in ['COD', 'UPI']
+        && request.resource.data.status == 'pending';
+
+      allow read: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+
+      allow update: if request.auth != null
+        && resource.data.userId == request.auth.uid
+        && resource.data.status == 'pending'
+        && request.resource.data.status == 'cancelled'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+
+      allow delete: if false;
+    }
+
+    // 3. Community reviews: public read, signed-in create & delete own review.
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() >= 4
+        && request.resource.data.comment.size() <= 280;
+      allow delete: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+      allow update: if false;
+    }
+
+    // 4. Pincode stock demand checks: public create-only.
+    match /pincode_checks/{checkId} {
+      allow create: if request.resource.data.pincode is string
+        && request.resource.data.pincode.matches('^[0-9]{6}$');
+      allow read, update, delete: if false;
+    }
+
+    // 5. Store locations: public read, manage in Firebase Console.
+    match /stores/{storeId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 6. Global flavour like counters: public read, increment by 1 only.
+    match /flavour_stats/{flavourId} {
+      allow read: if true;
+      allow create: if request.resource.data.likes == 1
+        && request.resource.data.name is string;
+      allow update: if request.resource.data.likes == resource.data.get('likes', 0) + 1;
+      allow delete: if false;
+    }
+  }
+}
